@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ir-logos Registry Schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["slug", "name", "region", "category", "variants"],
+    "additionalProperties": false,
+    "properties": {
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+        "description": "Lowercase kebab-case identifier"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "English service/brand name"
+      },
+      "faName": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Persian service/brand name (optional, recommended for Iranian services)"
+      },
+      "region": {
+        "type": "string",
+        "enum": ["iran", "global"]
+      },
+      "category": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "url": {
+        "type": "string",
+        "format": "uri"
+      },
+      "colors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{3,8}$"
+        }
+      },
+      "variants": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "default": { "type": "string" },
+          "icon": { "type": "string" },
+          "wordmark": { "type": "string" },
+          "dark": { "type": "string" },
+          "light": { "type": "string" }
+        }
+      }
+    }
+  }
+}
